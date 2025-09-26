@@ -1,0 +1,37 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+
+public class SubArray0Sum {
+
+    public static int LongestSubsetWithZeroSum(ArrayList<Integer> arr) {
+        HashMap<Integer, Integer> mpp = new HashMap<Integer, Integer>();
+
+        int maxi = 0;
+        int sum = 0; 
+        int n = arr.size();
+
+        for(int i = 0;i<n;i++) {
+
+            sum += arr.get(i); 
+
+            if(sum == 0) {
+                maxi = i + 1; 
+            }
+            else {
+                if(mpp.get(sum) != null) {
+
+                    maxi = Math.max(maxi, i - mpp.get(sum)); 
+                }
+                else {
+
+                    mpp.put(sum, i); 
+                }
+            }
+        }
+        return maxi; 
+	}
+
+    public static void main(String[] args) {
+        
+    }
+}
